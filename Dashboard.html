@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SK Record System</title>
+
+    <link rel="stylesheet" href="Dashboard.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <img src="SKLG.jpeg" alt="SK Logo" width="65px">
+            <h3>Sangguniang Kabataan</h3>
+            <p>SK Record System</p>
+        </div>
+        <ul>
+            <li class="nav-item active" data-page="dashboard"><i class="fa-solid fa-house"></i> <span>Dashboard</span></li>
+            <li class="nav-item" data-page="transactions"><i class="fa-solid fa-right-left"></i> <span>Transactions</span></li>
+            <li class="nav-item" data-page="meetings"><i class="fa-solid fa-calendar-check"></i> <span>Meetings</span></li>
+            <li class="nav-item" data-page="financials"><i class="fa-solid fa-money-bill-wave"></i> <span>Financials</span></li>
+            <li class="nav-item" data-page="events"><i class="fa-solid fa-calendar-days"></i> <span>Events/Activities</span></li>
+            <li class="nav-item" data-page="documents"><i class="fa-solid fa-folder-open"></i> <span>Documents</span></li>
+            <li class="nav-item" data-page="announcements"><i class="fa-solid fa-bullhorn"></i> <span>Announcements</span></li>
+            <li class="nav-item" data-page="reports"><i class="fa-solid fa-file-lines"></i> <span>Reports</span></li>
+            <br>
+            <li class="nav-item" data-page="profile"><i class="fa-solid fa-user"></i> <span>Profile</span></li>
+               <li><a href="index.html"><button>Log Out</button></a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <input type="text" placeholder="🔍 Search events, announcements...">
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page active">
+            <div class="content-wrapper">
+                <div class="welcome-section">
+                    <h1>Welcome back!</h1>
+                    <p>Check the latest updates </p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card orange">
+                        <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3>TOTAL MEMBERS</h3>
+                            <p class="stat-number">16 <span>50 to 60 members</span></p>
+                        </div>
+                    </div>
+                    <div class="stat-card pink">
+                        <div class="stat-icon"><i class="fa-solid fa-money-bill-transfer"></i></div>
+                        <div class="stat-info">
+                            <h3>TOTAL FINANCES</h3>
+                            <p class="stat-number">11</p>
+                        </div>
+                    </div>
+                    <div class="stat-card blue">
+                        <div class="stat-icon"><i class="fa-solid fa-calendar-days"></i></div>
+                        <div class="stat-info">
+                            <h3>TOTAL EVENTS</h3>
+                            <p class="stat-number">15</p>
+                        </div>
+                    </div>
+                    <div class="stat-card teal">
+                        <div class="stat-icon"><i class="fa-solid fa-file"></i></div>
+                        <div class="stat-info">
+                            <h3>TOTAL DOCUMENTS</h3>
+                            <p class="stat-number">10</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transactions Page -->
+        <div id="transactions" class="page">
+            <div class="content-wrapper">
+                <div class="welcome-section">
+                    <h1>Transactions Overview</h1>
+                    <p>Manage all financial transactions and requests here.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card orange">
+                        <div class="stat-icon"><i class="fas fa-receipt"></i></div>
+                        <div class="stat-info">
+                            <h3>TOTAL TRANSACTIONS</h3>
+                            <p class="stat-number">₱245,780</p>
+                        </div>
+                    </div>
+                    <div class="stat-card teal">
+                        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-info">
+                            <h3>APPROVED REQUESTS</h3>
+                            <p class="stat-number">1,247</p>
+                        </div>
+                    </div>
+                    <div class="stat-card blue">
+                        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                        <div class="stat-info">
+                            <h3>PENDING</h3>
+                            <p class="stat-number">89</p>
+                        </div>
+                    </div>
+                    <div class="stat-card pink">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3>REGISTERED YOUTH</h3>
+                            <p class="stat-number">2,450</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-title">Transaction Details</div>
+                <div class="sub-title">Recent Activities</div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Requestor</th>
+                            <th>Project/Activity</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="Transaction ID">#SKTXN-001234</td>
+                            <td data-label="Requestor">Juan Dela Cruz</td>
+                            <td data-label="Project/Activity">Sports Tournament</td>
+                            <td data-label="Amount">₱25,000</td>
+                            <td data-label="Date">2024-01-15</td>
+                            <td data-label="Status"><span class="status approved">Approved</span></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Transaction ID">#SKTXN-001233</td>
+                            <td data-label="Requestor">Maria Santos</td>
+                            <td data-label="Project/Activity">Tree Planting</td>
+                            <td data-label="Amount">₱8,500</td>
+                            <td data-label="Date">2024-01-14</td>
+                            <td data-label="Status"><span class="status approved">Approved</span></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Transaction ID">#SKTXN-001232</td>
+                            <td data-label="Requestor">Pedro Reyes</td>
+                            <td data-label="Project/Activity">Skills Training</td>
+                            <td data-label="Amount">₱15,000</td>
+                            <td data-label="Date">2024-01-13</td>
+                            <td data-label="Status"><span class="status approved">Approved</span></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Transaction ID">#SKTXN-001231</td>
+                            <td data-label="Requestor">Ana Lim</td>
+                            <td data-label="Project/Activity">Cultural Festival</td>
+                            <td data-label="Amount">₱35,000</td>
+                            <td data-label="Date">2024-01-12</td>
+                            <td data-label="Status"><span class="status rejected">Rejected</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Financials Page -->
+        <div id="financials" class="page">
+            <div class="content-wrapper">
+                <div class="welcome-section">
+                    <h1>Financials Overview</h1>
+                    <p>Track all income and expenses for the Sangguniang Kabataan.</p>
+                </div>
+
+                <!-- Recent Transactions card -->
+                <div class="recent-transactions-card">
+                    <div class="transactions-card-header">
+                        <i class="fas fa-list-ul"></i> Recent Transactions
+                    </div>
+                    <div class="transactions-card-body">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="date-out">2024-10-15</td>
+                                    <td class="description-out">Basketball Tournament Supplies</td>
+                                    <td class="category-out">Sports Activities</td>
+                                    <td class="amount-out">₱45,000</td>
+                                </tr>
+                                <tr>
+                                    <td class="date-out">2024-10-12</td>
+                                    <td class="description-out">Seminar on Leadership</td>
+                                    <td class="category-out">Youth Programs</td>
+                                    <td class="amount-out">₱25,000</td>
+                                </tr>
+                                <tr>
+                                    <td class="date-in">2024-10-10</td>
+                                    <td class="description-in">SK Fund Allocation Q4</td>
+                                    <td class="category-in">Income</td>
+                                    <td class="amount-in">₱65,000</td>
+                                </tr>
+                                <tr>
+                                    <td class="date-out">2024-10-08</td>
+                                    <td class="description-out">Medical Mission Supplies</td>
+                                    <td class="category-out">Health & Wellness</td>
+                                    <td class="amount-out">₱35,000</td>
+                                </tr>
+                                <tr>
+                                    <td class="date-out">2024-10-05</td>
+                                    <td class="description-out">Tree Planting Activity</td>
+                                    <td class="category-out">Youth Programs</td>
+                                    <td class="amount-out">₱15,000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meetings Page -->
+        <div id="meetings" class="page">
+            <div class="content-wrapper">
+                <div class="page-title">Meeting Management</div>
+                <div class="sub-title">Meeting Details</div>
+
+                <button class="btn btn-primary">Add meeting</button>
+
+                <div class="btn-group">
+                    <button class="btn">Copy</button>
+                    <button class="btn">CSV</button>
+                    <button class="btn">Excel</button>
+                    <button class="btn">Print</button>
+                    <button class="btn">PDF</button>
+                    <select class="btn">
+                        <option>Column visibility</option>
+                    </select>
+                </div>
+
+                <input type="text" placeholder="Search" style="margin-bottom: 10px; padding: 5px;">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Meeting ID</th>
+                            <th>Purpose</th>
+                            <th>Time Started</th>
+                            <th>Meeting Venue</th>
+                            <th>Meeting Date</th>
+                            <th>Attendees</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>08-081706</td>
+                            <td>Emergency Meeting</td>
+                            <td>10:19 AM</td>
+                            <td>Barangay Hall</td>
+                            <td>November 01, 2024</td>
+                            <td>SK Officials</td>
+                            <td class="action-btns">
+                                <button class="details">Add Details</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>08-081706</td>
+                            <td>SK Special Session</td>
+                            <td>09:00 AM</td>
+                            <td>Barangay Hall</td>
+                            <td>October 10, 2024</td>
+                            <td>SK Officials</td>
+                            <td class="action-btns">
+                                <button class="view">View</button>
+                                <button class="edit">Edit</button>
+                                <button class="archive">Archive</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>08-081706</td>
+                            <td>Emergency Meeting</td>
+                            <td>09:00 AM</td>
+                            <td>Barangay Hall</td>
+                            <td>October 10, 2024</td>
+                            <td>SK Officials</td>
+                            <td class="action-btns">
+                                <button class="view">View</button>
+                                <button class="edit">Edit</button>
+                                <button class="archive">Archive</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>08-081706</td>
+                            <td>Regular Session</td>
+                            <td>12:20 PM</td>
+                            <td>Barangay Hall</td>
+                            <td>November 01, 2024</td>
+                            <td>SK Officials</td>
+                            <td class="action-btns">
+                                <button class="view">View</button>
+                                <button class="edit">Edit</button>
+                                <button class="archive">Archive</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>08-081706</td>
+                            <td>First Session</td>
+                            <td>07:30 AM</td>
+                            <td>Barangay Hall</td>
+                            <td>September 01, 2024</td>
+                            <td>SK Officials</td>
+                            <td class="action-btns">
+                                <button class="view">View</button>
+                                <button class="edit">Edit</button>
+                                <button class="archive">Archive</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+ <!-- EVENTS/ACTIVITIES PAGE -->
+        <div id="events" class="page events">
+            <div class="content-wrapper">
+                <div class="welcome-section">
+                    <h1><i class="fa-solid fa-calendar-days"></i> Events & Activities</h1>
+                    <p>Manage all SK programs, events, and community activities</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card orange">
+                        <div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Events</h3>
+                            <p class="stat-number">15</p>
+                        </div>
+                    </div>
+                    <div class="stat-card teal">
+                        <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Participants</h3>
+                            <p class="stat-number">1,250</p>
+                        </div>
+                    </div>
+                    <div class="stat-card blue">
+                        <div class="stat-icon"><i class="fa-solid fa-coins"></i></div>
+                        <div class="stat-info">
+                            <h3>Budget Spent</h3>
+                            <p class="stat-number">₱98,500</p>
+                        </div>
+                    </div>
+                    <div class="stat-card pink">
+                        <div class="stat-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="stat-info">
+                            <h3>Completion Rate</h3>
+                            <p class="stat-number">80%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Events Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fa-solid fa-list"></i> Upcoming & Recent Events
+                        <a href="#" class="btn btn-success" style="float: right;"><i class="fa-solid fa-plus"></i> Add Event</a>
+                    </div>
+                    <div class="card-body">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Event Name</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Venue</th>
+                                    <th>Participants</th>
+                                    <th>Budget</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td><strong>Tree Planting Drive</strong></td>
+                                    <td>Oct 11, 2024</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                    <td>Sitio Hills</td>
+                                    <td>200</td>
+                                    <td>₱5,000</td>
+                                    <td>
+                                        <button class="btn btn-success btn-sm">View</button>
+                                        <button class="btn btn-warning btn-sm">Edit</button>
+                                    </td>
+                                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Sports Festival</td>
+                                    <td>Oct 8, 2024</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                    <td>Brgy. Plaza</td>
+                                    <td>350</td>
+                                    <td>₱25,000</td>
+                                    <td>
+                                        <button class="btn btn-success btn-sm">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Skills Training Workshop</td>
+                                    <td>Oct 21, 2024</td>
+                                    <td><span class="status-badge status-ongoing">Ongoing</span></td>
+                                    <td>Multi-Purpose Hall</td>
+                                    <td>95/120</td>
+                                    <td>₱12,000</td>
+                                    <td>
+                                        <button class="btn btn-warning btn-sm">Update</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ANNOUNCEMENTS PAGE -->
+        <div id="announcements" class="page announcements">
+            <div class="content-wrapper">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                    <div>
+                        <h1><i class="fa-solid fa-bullhorn"></i> Announcements</h1>
+                        <p>Manage and publish announcements for the community</p>
+                    </div>
+                    <a href="#" class="add-announcement-btn">
+                        <i class="fa-solid fa-plus"></i> Create New Announcement
+                    </a>
+                </div>
+
+                <!-- Announcement Cards -->
+                <div class="announcement-card">
+                    <div class="announcement-header">
+                        <i class="fa-solid fa-tree"></i>
+                        Tree Planting Activity This Saturday!
+                    </div>
+                    <div class="announcement-meta">
+                        <span><i class="fa-solid fa-calendar"></i> Oct 20, 2024</span>
+                        <span><i class="fa-solid fa-eye"></i> 1,247 Views</span>
+                        <span><i class="fa-solid fa-users"></i> All Youth</span>
+                    </div>
+                    <div class="announcement-content">
+                        Join us this Saturday for our <strong>Tree Planting Drive</strong> at Sitio Hills! 
+                        Bring your energy and help make our barangay greener. Free snacks and certificates provided!
+                    </div>
+                    <div class="announcement-actions">
+                        <button class="btn btn-primary"><i class="fa-solid fa-edit"></i> Edit</button>
+                        <button class="btn btn-success"><i class="fa-solid fa-eye"></i> View</button>
+                        <button class="btn btn-danger"><i class="fa-solid fa-trash"></i> Delete</button>
+                        <a href="#" class="btn btn-warning"><i class="fa-solid fa-share"></i> Share</a>
+                    </div>
+                </div>
+
+                <div class="announcement-card">
+                    <div class="announcement-header">
+                        <i class="fa-solid fa-trophy"></i>
+                        Sports Festival Registration Open!
+                    </div>
+                    <div class="announcement-meta">
+                        <span><i class="fa-solid fa-calendar"></i> Oct 15, 2024</span>
+                        <span><i class="fa-solid fa-eye"></i> 892 Views</span>
+                        <span><i class="fa-solid fa-users"></i> Basketball Team</span>
+                    </div>
+                    <div class="announcement-content">
+                        Registration for the <strong>Barangay Sports Festival</strong> is now open! 
+                        Basketball, volleyball, and badminton tournaments. Register before Oct 18!
+                    </div>
+                    <div class="announcement-actions">
+                        <button class="btn btn-primary"><i class="fa-solid fa-edit"></i> Edit</button>
+                        <button class="btn btn-success"><i class="fa-solid fa-eye"></i> View</button>
+                    </div>
+                </div>
+
+                <div class="announcement-card">
+                    <div class="announcement-header">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        Free Computer Literacy Training
+                    </div>
+                    <div class="announcement-meta">
+                        <span><i class="fa-solid fa-calendar"></i> Oct 25, 2024</span>
+                        <span><i class="fa-solid fa-eye"></i> 456 Views</span>
+                        <span><i class="fa-solid fa-users"></i> All Youth</span>
+                    </div>
+                    <div class="announcement-content">
+                        SK is offering <strong>FREE Computer Literacy Training</strong> for 50 youth! 
+                        Learn basic computer skills, MS Office, and internet safety. Limited slots!
+                    </div>
+                    <div class="announcement-actions">
+                        <button class="btn btn-primary"><i class="fa-solid fa-edit"></i> Edit</button>
+                        <button class="btn btn-success"><i class="fa-solid fa-eye"></i> View</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       <div id="documents" class="page">
+    <div class="content-wrapper">
+        <div class="welcome-section">
+            <h1><i class="fa-solid fa-folder-open"></i> Documents Management</h1>
+            <p>Upload, view, and manage SK documents</p>
+        </div>
+
+        <button class="btn btn-primary">Upload Document</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Document Name</th>
+                    <th>Category</th>
+                    <th>Date Uploaded</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Barangay Resolution.pdf</td>
+                    <td>Legal</td>
+                    <td>2024-01-10</td>
+                    <td>
+                        <button class="view">View</button>
+                        <button class="edit">Edit</button>
+                        <button class="archive">Delete</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Budget Plan.xlsx</td>
+                    <td>Finance</td>
+                    <td>2024-01-08</td>
+                    <td>
+                        <button class="view">View</button>
+                        <button class="edit">Edit</button>
+                        <button class="archive">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+      <div id="reports" class="page">
+    <div class="content-wrapper">
+        <div class="welcome-section">
+            <h1><i class="fa-solid fa-file-lines"></i> Reports</h1>
+            <p>Generate and download system reports</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card blue">
+                <div class="stat-icon"><i class="fa-solid fa-chart-column"></i></div>
+                <div class="stat-info">
+                    <h3>Total Reports</h3>
+                    <p class="stat-number">25</p>
+                </div>
+            </div>
+
+            <div class="stat-card teal">
+                <div class="stat-icon"><i class="fa-solid fa-file-export"></i></div>
+                <div class="stat-info">
+                    <h3>Generated</h3>
+                    <p class="stat-number">18</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn btn-success">Generate Report</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Report Name</th>
+                    <th>Date Generated</th>
+                    <th>Type</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Monthly Financial Report</td>
+                    <td>2024-01-15</td>
+                    <td>Finance</td>
+                    <td>
+                        <button class="view">View</button>
+                        <button class="btn btn-primary btn-sm">Download</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Event Summary Report</td>
+                    <td>2024-01-12</td>
+                    <td>Events</td>
+                    <td>
+                        <button class="view">View</button>
+                        <button class="btn btn-primary btn-sm">Download</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+      <div id="profile" class="page">
+    <div class="content-wrapper">
+        <div class="welcome-section">
+            <h1><i class="fa-solid fa-user"></i> Profile</h1>
+            <p>Manage your account information</p>
+        </div>
+
+        <div style="display:flex; gap:30px; flex-wrap:wrap;">
+            
+            <!-- Profile Info -->
+            <div style="flex:1; min-width:250px;">
+                <label>Full Name</label>
+                <input type="text" value="Juan Dela Cruz" style="width:100%; padding:8px; margin-bottom:10px;">
+
+                <label>Email</label>
+                <input type="email" value="juan@email.com" style="width:100%; padding:8px; margin-bottom:10px;">
+
+                <label>Username</label>
+                <input type="text" value="juan123" style="width:100%; padding:8px; margin-bottom:10px;">
+
+                <button class="btn btn-success">Save Changes</button>
+            </div>
+
+            <!-- Password -->
+            <div style="flex:1; min-width:250px;">
+                <label>New Password</label>
+                <input type="password" placeholder="Enter new password" style="width:100%; padding:8px; margin-bottom:10px;">
+
+                <label>Confirm Password</label>
+                <input type="password" placeholder="Confirm password" style="width:100%; padding:8px; margin-bottom:10px;">
+
+                <button class="btn btn-warning">Update Password</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+    
+    </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+                
+                const navItems = document.querySelectorAll('.nav-item');
+                const pages = document.querySelectorAll('.page');
+                
+                const savedPage = localStorage.getItem('activePage');
+                
+                if (savedPage && document.getElementById(savedPage)) {
+                    navItems.forEach(item => {
+                        item.classList.remove('active');
+                        if (item.getAttribute('data-page') === savedPage) {
+                            item.classList.add('active');
+                        }
+                    });
+                    
+                    pages.forEach(page => page.classList.remove('active'));
+                    document.getElementById(savedPage).classList.add('active');
+                }
+                
+                navItems.forEach(item => {
+                    item.addEventListener('click', function() {
+                        navItems.forEach(i => i.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        const pageId = this.getAttribute('data-page');
+                        
+                        pages.forEach(page => page.classList.remove('active'));
+                        
+                        const targetPage = document.getElementById(pageId);
+                        if (targetPage) {
+                            targetPage.classList.add('active');
+                            localStorage.setItem('activePage', pageId);
+                        }
+                    });
+                });
+                
+                let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+                
+                if (currentUser && currentUser.username) {
+                    const welcomeText = document.querySelector("#dashboard .welcome-section h1");
+                    if (welcomeText) {
+                        welcomeText.textContent = "Welcome back, " + currentUser.username + "!";
+                    }
+                }
+                
+                const searchInput = document.querySelector(".header input");
+                
+                searchInput.addEventListener("keyup", function() {
+                    let value = this.value.toLowerCase();
+                    
+                    document.querySelectorAll("table tbody tr").forEach(row => {
+                        let text = row.textContent.toLowerCase();
+                        row.style.display = text.includes(value) ? "" : "none";
+                    });
+                });
+                
+                document.querySelectorAll(".view").forEach(btn => {
+                    btn.addEventListener("click", () => alert("Viewing details..."));
+                });
+                
+                document.querySelectorAll(".edit").forEach(btn => {
+                    btn.addEventListener("click", () => alert("Editing item..."));
+                });
+                
+                document.querySelectorAll(".archive").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        if (confirm("Delete this item?")) {
+                            btn.closest("tr").remove();
+                        }
+                    });
+                });
+                
+                const addEventBtn = document.querySelector(".btn-success");
+                
+                if (addEventBtn) {
+                    addEventBtn.addEventListener("click", function() {
+                        let eventName = prompt("Enter Event Name:");
+                        let date = prompt("Enter Date:");
+                        let venue = prompt("Enter Venue:");
+                        
+                        if (!eventName || !date || !venue) return;
+                        
+                        let table = document.querySelector("#events table tbody");
+                        
+                        let newRow = document.createElement("tr");
+                        
+                        newRow.innerHTML = `
+                <td>#</td>
+                <td>${eventName}</td>
+                <td>${date}</td>
+                <td><span class="status-badge status-ongoing">New</span></td>
+                <td>${venue}</td>
+                <td>0</td>
+                <td>₱0</td>
+                <td>
+                    <button class="btn btn-success btn-sm view">View</button>
+                    <button class="btn btn-warning btn-sm edit">Edit</button>
+                </td>
+            `;
+                        
+                        table.appendChild(newRow);
+                        
+                        saveEvents();
+                    });
+                }
+                
+                function saveEvents() {
+                    let events = [];
+                    document.querySelectorAll("#events table tbody tr").forEach(row => {
+                        let cols = row.querySelectorAll("td");
+                        
+                        events.push({
+                            name: cols[1]?.textContent,
+                            date: cols[2]?.textContent,
+                            venue: cols[4]?.textContent
+                        });
+                    });
+                    
+                    localStorage.setItem("events", JSON.stringify(events));
+                }
+                
+    function loadEvents() {
+        let events = JSON.parse(localStorage.getItem("events")) || [];
+
+        let table = document.querySelector("#events table tbody");
+        if (!table) return;
+
+        table.innerHTML = "";
+
+        events.forEach((event, index) => {
+            let row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${index + 1}</td>
+                <td>${event.name}</td>
+                <td>${event.date}</td>
+                <td><span class="status-badge status-ongoing">Saved</span></td>
+                <td>${event.venue}</td>
+                <td>0</td>
+                <td>₱0</td>
+                <td>
+                    <button class="btn btn-success btn-sm view">View</button>
+                    <button class="btn btn-warning btn-sm edit">Edit</button>
+                </td>
+            `;
+
+            table.appendChild(row);
+        });
+    }
+
+    loadEvents();
+
+});
+</script>
+</body>
+</html>
